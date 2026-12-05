@@ -93,7 +93,7 @@
       return 'Decoding error - the stream may be corrupt';
     }
     if (error.code === 4) {
-      return 'The TV cannot decode this stream - try a different stream profile';
+      return 'The TV cannot play this stream - the format may be unsupported';
     }
     return 'Playback error (' + error.code + ')';
   };

@@ -356,6 +356,58 @@
     tuneIndex(index);
   }
 
+  /* Probe the stream URL to distinguish a server-side failure from a
+     decode/format failure (both surface as media error code 4). */
+  function probeStream(url, callback) {
+    var request = new XMLHttpRequest();
+    var done = false;
+    function finish(message) {
+      if (done) {
+        return;
+      }
+      done = true;
+      try {
+        request.abort();
+      } catch (error) { /* ignore */ }
+      callback(message);
+    }
+    try {
+      request.open('GET', url, true);
+    } catch (error) {
+      finish('The stream request could not be sent - check the server URL');
+      return;
+    }
+    request.timeout = 6000;
+    try {
+      request.setRequestHeader('Range', 'bytes=0-0');
+    } catch (error) { /* ignore */ }
+    request.onreadystatechange = function () {
+      if (request.readyState !== 4) {
+        return;
+      }
+      if (request.status === 200 || request.status === 206) {
+        finish(null); /* server is fine - it really is a format problem */
+      } else if (request.status === 401 || request.status === 403) {
+        finish('The server rejected the stream (HTTP ' + request.status + ') - check the credentials');
+      } else if (request.status === 0) {
+        finish('The server did not answer the stream request - check Tvheadend');
+      } else {
+        finish('The server returned HTTP ' + request.status + ' for this stream - check Tvheadend');
+      }
+    };
+    request.onerror = function () {
+      finish('The server did not answer the stream request - check Tvheadend');
+    };
+    request.ontimeout = function () {
+      finish('The server did not answer the stream request - check Tvheadend');
+    };
+    try {
+      request.send(null);
+    } catch (sendError) {
+      finish('The stream request could not be sent - check the server URL');
+    }
+  }
+
   function tuneIndex(index) {
     var count = state.channels.length;
     if (!count) {
@@ -406,8 +458,15 @@
         if (window.__tvhTestLog) {
           window.__tvhTestLog.push({ type: 'error', code: (info && info.code) || 0 });
         }
-        osd.show(channel, text, true);
-        osd.clearTimer();
+        if (/^htsp:/i.test(streamUrl)) {
+          osd.show(channel, text, true);
+          osd.clearTimer();
+          return;
+        }
+        probeStream(streamUrl, function (serverText) {
+          osd.show(channel, serverText || text, true);
+          osd.clearTimer();
+        });
       }
     }, (state.settings.tuneDelay || 3) * 1000);
   }

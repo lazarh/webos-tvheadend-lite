@@ -62,7 +62,7 @@ keyboard: press **OK** on a field to type.
    ```sh
    npm install -g @webos-tools/cli
    ares-setup-device          # add the TV (IP + passphrase)
-   ares-install dist/com.lazarh.tvheadend_1.3.1_all.ipk
+   ares-install dist/com.lazarh.tvheadend_1.3.2_all.ipk
    ```
 
    See the [webOS CLI installation guide](https://webostv.developer.lge.com/develop/tools/cli-installation)
@@ -208,7 +208,7 @@ No LG SDK is required. The package is assembled with standard `ar` + `tar`:
 
 ```sh
 ./package.sh
-# -> dist/com.lazarh.tvheadend_1.3.1_all.ipk
+# -> dist/com.lazarh.tvheadend_1.3.2_all.ipk
 ```
 
 The script produces a Debian-style IPK (`debian-binary`, `control.tar.gz`,
@@ -262,7 +262,7 @@ uploads it as an artifact, and attaches it to a GitHub Release when a `v*` tag
 is pushed:
 
 ```sh
-git tag v1.3.1 && git push origin v1.3.1
+git tag v1.3.2 && git push origin v1.3.2
 ```
 
 ## Project layout
