@@ -22,7 +22,8 @@
     GREEN: 404,
     YELLOW: 405,
     BLUE: 406,
-    INFO: 457
+    INFO: 457,
+    GUIDE: 458
   };
 
   var PROFILE_NOTES = {
@@ -172,6 +173,7 @@
       case KEYS.INFO:
       case KEYS.GREEN:
       case KEYS.YELLOW:
+      case KEYS.GUIDE:
         openGuide();
         break;
       case KEYS.RED:
@@ -229,6 +231,7 @@
       case KEYS.INFO:
       case KEYS.GREEN:
       case KEYS.YELLOW:
+      case KEYS.GUIDE:
         channelList.close();
         openGuide();
         break;
@@ -287,6 +290,7 @@
       case KEYS.INFO:
       case KEYS.GREEN:
       case KEYS.YELLOW:
+      case KEYS.GUIDE:
       case KEYS.BLUE:
       case KEYS.BACK:
       case KEYS.ESC:
