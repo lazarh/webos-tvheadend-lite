@@ -142,14 +142,21 @@ Tvheadend web UI) first, or the fields below stay hidden, then tune:
 **Configuration → Stream → Codec Profiles → `webtv-h264` (used by the
 transcode stream profile):**
 
-| Field | Value |
-| --- | --- |
-| Height | `720` |
-| Bitrate | `2000` kb/s |
-| Preset | `ultrafast` |
-| B-frames | `0` |
-| Deinterlace | `No` |
-| Hardware acceleration | `No` (enable only with `/dev/dri` passthrough) |
+| Field | Where | Value |
+| --- | --- | --- |
+| Height | *(codec profile)* | `720` |
+| Bitrate | *(codec profile)* | `2000` kb/s |
+| Preset | Expert Settings → Preset | `superfast` (or `veryfast`) |
+| Profile | Advanced Settings → Profile | `main` (or `high`; `100` = FFmpeg's numeric code for High) |
+| Parameters | Parameters | keep `bframes=2` |
+| Deinterlace | *(codec profile)* | `No` |
+| Hardware acceleration | *(codec profile)* | `No` (enable only with `/dev/dri` passthrough) |
+
+> Why not `ultrafast`: the ultrafast preset hard-forces `bframes=0` in
+> libx264, which conflicts with Tvheadend's `bframes=2` parameter and floods
+> the log with *"specified frame type is not compatible with max B-frames"*.
+> `superfast`/`veryfast` allow B-frames, so the preset and the Parameters field
+> agree - and the log spam stops. Keep **Parameters → bframes=2**.
 
 **Configuration → Stream → Stream Profiles → `webtv-h264-aac-mpegts`:**
 
@@ -166,10 +173,8 @@ Notes:
 - With `pass`, some IPTV sources' timestamps can cause periodic re-buffers on
   a few channels; the transcode profile re-times the stream and is smoother.
 - If the server is CPU-starved while transcoding, give the container 3-4
-  vCPUs - `ultrafast` + 720p is roughly 3-4x cheaper than the defaults.
-- Log spam like `libav ... specified frame type is not compatible with max
-  B-frames` means B-frames are still enabled somewhere - setting **B-frames
-  to 0** fixes both the spam and the transcode startup delay.
+  vCPUs - `superfast` + 720p is roughly 3-4x cheaper than the default preset
+  and resolution.
 
 ## Live TV startup time
 
@@ -199,8 +204,8 @@ Practical options to shorten it further:
   of each channel cached and sends it at full speed on connect, so the
   player's 10 s buffer fills in under a second (starts in ~2-3 s).
 
-Transcoding adds its own startup on top of the table above; the B-frames fix
-in the previous section removes most of it.
+Transcoding adds its own startup on top of the table above; the preset /
+profile / B-frames tuning in the previous section removes most of it.
 
 ## Build the `.ipk`
 
