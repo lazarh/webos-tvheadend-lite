@@ -170,6 +170,8 @@
         openChannelList();
         break;
       case KEYS.INFO:
+      case KEYS.GREEN:
+      case KEYS.YELLOW:
         openGuide();
         break;
       case KEYS.RED:
@@ -225,6 +227,8 @@
         channelList.close();
         break;
       case KEYS.INFO:
+      case KEYS.GREEN:
+      case KEYS.YELLOW:
         channelList.close();
         openGuide();
         break;
@@ -281,6 +285,8 @@
         tuneIndex(picked);
         break;
       case KEYS.INFO:
+      case KEYS.GREEN:
+      case KEYS.YELLOW:
       case KEYS.BLUE:
       case KEYS.BACK:
       case KEYS.ESC:

@@ -1,6 +1,6 @@
 {
   "id": "com.lazarh.tvheadend",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "vendor": "lazarh",
   "type": "web",
   "main": "index.html",

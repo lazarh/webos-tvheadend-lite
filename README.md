@@ -33,7 +33,7 @@ and verified on an LG **UJ635V** running **webOS TV Lite 3.9.3** (Chromium 38).
 | `Up` / `CH+` | Next channel |
 | `Down` / `CH−` | Previous channel |
 | `OK` / `Left` / `Right` | Open the channel list |
-| `Info` (457) | Open the TV guide (also an entry at the top of the channel list) |
+| `Info` (457) / `Green` (404) / `Yellow` (405) | Open or close the TV guide |
 | `Red` (403) | Open settings |
 | `Blue` (406) | Close the current overlay / cancel |
 | `0`-`9` | Direct channel entry (tunes after 1.8 s) |
@@ -48,10 +48,10 @@ and verified on an LG **UJ635V** running **webOS TV Lite 3.9.3** (Chromium 38).
 > codes are mapped.
 
 Inside the channel list: `Up`/`Down` browse, `OK`/`Right` watches, `Left`
-closes, `Info` opens the guide. Inside the guide: `Up`/`Down` change channel
+closes, `Green` opens the guide. Inside the guide: `Up`/`Down` change channel
 (or program when the schedule pane is active), `Left`/`Right` switch panes,
-`OK` watches, `Blue` closes. Settings fields use the TV's system virtual
-keyboard: press **OK** on a field to type.
+`OK` watches, `Green`/`Blue` closes. Settings fields use the TV's system
+virtual keyboard: press **OK** on a field to type.
 
 ## Getting started
 
@@ -62,7 +62,7 @@ keyboard: press **OK** on a field to type.
    ```sh
    npm install -g @webos-tools/cli
    ares-setup-device          # add the TV (IP + passphrase)
-   ares-install dist/com.lazarh.tvheadend_1.3.2_all.ipk
+   ares-install dist/com.lazarh.tvheadend_1.3.3_all.ipk
    ```
 
    See the [webOS CLI installation guide](https://webostv.developer.lge.com/develop/tools/cli-installation)
@@ -208,7 +208,7 @@ No LG SDK is required. The package is assembled with standard `ar` + `tar`:
 
 ```sh
 ./package.sh
-# -> dist/com.lazarh.tvheadend_1.3.2_all.ipk
+# -> dist/com.lazarh.tvheadend_1.3.3_all.ipk
 ```
 
 The script produces a Debian-style IPK (`debian-binary`, `control.tar.gz`,
@@ -262,7 +262,7 @@ uploads it as an artifact, and attaches it to a GitHub Release when a `v*` tag
 is pushed:
 
 ```sh
-git tag v1.3.2 && git push origin v1.3.2
+git tag v1.3.3 && git push origin v1.3.3
 ```
 
 ## Project layout
